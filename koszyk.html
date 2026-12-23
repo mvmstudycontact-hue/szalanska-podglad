@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Koszyk | Patrycja Szałańska</title>
+  <meta name="description" content="Koszyk i zamówienie umów dla hodowców.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0b0b">
+  <meta property="og:title" content="Patrycja Szałańska | prawnik, mediator">
+  <meta property="og:description" content="Rozwiązania prawne, jakich potrzebujesz. Specjalistyczna pomoc prawna. Mediacja prywatna i sądowa.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230b0b0b'/%3E%3Ctext x='32' y='42' font-family='Arial,sans-serif' font-weight='700' font-size='26' text-anchor='middle' fill='%23f2f1ee'%3EPS%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/kolumna-rycina.webp">
+  <link rel="stylesheet" href="assets/css/style.css?v=marka-14">
+</head>
+<body>
+  <a class="skip" href="#tresc">Przejdź do treści</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ton-bordowy" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="-.22 1.22 0 0 0  -.55 1.55 0 0 0  -.49 1.49 0 0 0  0 0 0 1 0"/></filter></defs></svg>
+
+
+  <!-- belka przyklejona (pojawia się po przewinięciu) -->
+  <div class="floatnav" id="floatnav" aria-hidden="true">
+    <a class="floatnav__brand" href="index.html#top" tabindex="-1">Patrycja Szałańska</a>
+    <ul>
+      <li><a href="index.html#poznaj-mnie" tabindex="-1">O mnie</a></li>
+      <li><a href="index.html#specjalizacje" tabindex="-1">Pomoc prawna</a></li>
+      <li><a href="index.html#mediacja" tabindex="-1">Mediacja</a></li>
+      <li><a href="index.html#cennik" tabindex="-1">Cennik</a></li>
+      <li><a href="sklep.html" tabindex="-1" aria-current="page">Sklep</a></li>
+      <li><a href="blog-hodowcy.html" tabindex="-1">Blog</a></li>
+      <li class="cta-li"><a class="is-cta" href="index.html#kontakt" tabindex="-1"><span class="l">Umów konsultację</span><span class="s">Kontakt</span></a></li>
+    </ul>
+  </div>
+
+  <header class="hero hero--page" id="top">
+    <img class="hero__portrait" src="assets/img/kolumna-rycina.webp" width="735" height="1235" alt="" fetchpriority="high">
+    <nav class="nav" aria-label="Menu główne">
+      <ul class="nav__links">
+        <li><a href="index.html#poznaj-mnie">O mnie</a></li>
+        <li><a href="index.html#specjalizacje">Pomoc prawna</a></li>
+        <li><a href="index.html#mediacja">Mediacja</a></li>
+        <li><a href="index.html#cennik">Cennik</a></li>
+        <li><a href="sklep.html" aria-current="page">Sklep</a></li>
+        <li><a href="blog-hodowcy.html">Blog</a></li>
+      </ul>
+      <a class="brand" href="index.html" aria-label="Patrycja Szałańska, strona główna">
+        <span class="brand__name">Patrycja Szałańska</span>
+        <span class="brand__role">Prawnik | Mediator</span>
+      </a>
+      <div class="nav__right"><a class="btn nav__cta" href="index.html#kontakt">Umów konsultację</a></div>
+    </nav>
+
+    <div class="hero__stage">
+      <div class="hero__copy">
+        <nav class="crumbs" aria-label="Ścieżka"><a href="index.html">Strona główna</a> <span aria-hidden="true">/</span> <a href="sklep.html">Sklep</a> <span aria-hidden="true">/</span> <span aria-current="page">Koszyk</span></nav>
+        <h1 class="hero__title"><span>Koszyk</span></h1>
+        <p class="hero__lead">Sprawdź zamówienie, podaj dane i&nbsp;zapłać online. Dokumenty otrzymasz mailowo.</p>
+      </div>
+    </div>
+  </header>
+
+  <main id="tresc">
+    <section class="section" id="koszyk">
+      <div class="wrap">
+        <noscript><p class="cart-note">Koszyk wymaga włączonej obsługi JavaScript w&nbsp;przeglądarce. Zamówienie możesz też złożyć mailowo: <a href="mailto:kontakt@prawnikszalanska.pl">kontakt@prawnikszalanska.pl</a>.</p></noscript>
+
+        <div class="empty" id="cart-empty" hidden>
+          <h2>Twój koszyk jest pusty</h2>
+          <p>Wybierz pakiet albo pojedyncze umowy, a&nbsp;pojawią się tutaj.</p>
+          <div class="empty__actions"><a class="btn" href="sklep.html">Zobacz umowy</a></div>
+        </div>
+
+        <div class="checkout" id="checkout" hidden>
+          <div class="checkout__main">
+
+            <section class="cobox" aria-labelledby="co-1">
+              <h2 class="cobox__h" id="co-1"><span aria-hidden="true">01</span>Twój koszyk</h2>
+              <ul class="cart" id="cart-items"></ul>
+              <p class="cobox__more"><a class="ulink" href="sklep.html">Dodaj kolejne umowy</a></p>
+            </section>
+
+            <!-- ZAMÓWIENIE. Formularz wysyła koszyk do zaplecza sklepu (api/zamowienie.php), które liczy kwotę
+                 i przekierowuje do operatora płatności. Operatora i tryb testowy ustawia się w panelu (panel/). -->
+            <form id="checkout-form" novalidate data-endpoint="" data-stan="">
+              <section class="cobox" aria-labelledby="co-2">
+                <h2 class="cobox__h" id="co-2"><span aria-hidden="true">02</span>Dane kupującego</h2>
+                <div class="form">
+            <div class="field">
+              <label for="c-name">Imię i nazwisko *</label>
+              <input id="c-name" name="name" type="text" autocomplete="name">
+              <span class="field__err" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="c-phone">Numer telefonu <span class="opt">(opcjonalnie)</span></label>
+              <input id="c-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel">
+              <span class="field__err" aria-live="polite"></span>
+            </div>
+                  <div class="field field--full">
+                    <label for="c-email">Adres e-mail *</label>
+                    <input id="c-email" name="email" type="email" autocomplete="email" aria-describedby="c-email-hint">
+                    <span class="field__hint" id="c-email-hint">Na ten adres wyślę zamówione dokumenty.</span>
+                    <span class="field__err" aria-live="polite"></span>
+                  </div>
+                  <div class="field field--full">
+                    <label class="consent"><input type="checkbox" name="invoice"><span>Chcę otrzymać fakturę na firmę</span></label>
+                  </div>
+                  <div class="form field--full" id="invoice-fields" hidden>
+            <div class="field field--full">
+              <label for="c-company">Nazwa firmy *</label>
+              <input id="c-company" name="company" type="text" autocomplete="organization">
+              <span class="field__err" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="c-nip">NIP *</label>
+              <input id="c-nip" name="nip" type="text" inputmode="numeric">
+              <span class="field__err" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="c-street">Ulica i numer *</label>
+              <input id="c-street" name="street" type="text" autocomplete="address-line1">
+              <span class="field__err" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="c-zip">Kod pocztowy *</label>
+              <input id="c-zip" name="zip" type="text" autocomplete="postal-code" inputmode="numeric" placeholder="00-000">
+              <span class="field__err" aria-live="polite"></span>
+            </div>
+            <div class="field">
+              <label for="c-city">Miejscowość *</label>
+              <input id="c-city" name="city" type="text" autocomplete="address-level2">
+              <span class="field__err" aria-live="polite"></span>
+            </div>
+                  </div>
+                  <div class="field field--full">
+                    <label for="c-note">Uwagi do zamówienia <span class="opt">(opcjonalnie)</span></label>
+                    <textarea id="c-note" name="note"></textarea>
+                  </div>
+                </div>
+              </section>
+
+              <section class="cobox" aria-labelledby="co-3">
+                <h2 class="cobox__h" id="co-3"><span aria-hidden="true">03</span>Płatność</h2>
+                <div class="paybox">
+                  <span class="paybox__dot" aria-hidden="true"></span>
+                  <div>
+                    <b>Płatność online przez Przelewy24</b>
+                    <p>BLIK, szybki przelew lub karta płatnicza. Po kliknięciu „Zamawiam i&nbsp;płacę” przejdziesz na stronę operatora płatności.</p>
+                  </div>
+                </div>
+              </section>
+
+              <section class="cobox" aria-labelledby="co-4">
+                <h2 class="cobox__h" id="co-4"><span aria-hidden="true">04</span>Zgody</h2>
+                <div class="form">
+                  <div class="field field--full">
+                    <label class="consent"><input type="checkbox" name="terms">
+                      <span>Zapoznałam/-em się z&nbsp;<a href="pliki/regulamin-sklepu.pdf" target="_blank" rel="noopener">regulaminem sklepu</a> oraz <a href="pliki/polityka-prywatnosci.pdf" target="_blank" rel="noopener">polityką prywatności</a> i&nbsp;akceptuję ich treść. *</span></label>
+                    <span class="field__err" aria-live="polite"></span>
+                  </div>
+                  <div class="field field--full" id="consent-digital-row">
+                    <!-- TODO: treść zgody do potwierdzenia przez Klientkę (por. § 8 regulaminu sklepu) -->
+                    <label class="consent"><input type="checkbox" name="digital">
+                      <span>Chcę otrzymać zamówione treści cyfrowe przed upływem terminu na odstąpienie od umowy i&nbsp;przyjmuję do wiadomości, że po ich dostarczeniu tracę prawo odstąpienia od umowy. *</span></label>
+                    <span class="field__err" aria-live="polite"></span>
+                  </div>
+                </div>
+              </section>
+            </form>
+          </div>
+
+          <aside class="checkout__side" aria-labelledby="sum-h">
+            <div class="summary">
+              <h2 id="sum-h">Podsumowanie</h2>
+              <ul class="summary__lines" id="sum-lines"></ul>
+              <p class="summary__total"><span>Do zapłaty <small>brutto</small></span><b id="sum-total"></b></p>
+              <button class="btn btn--light" id="checkout-submit" type="submit" form="checkout-form">Zamawiam i&nbsp;płacę</button>
+              <p class="form__status" id="checkout-status" role="status"></p>
+              <p class="summary__test" id="test-note" hidden><b>Tryb testowy.</b> Płatność online nie jest jeszcze podłączona. Nic nie zostanie pobrane.</p>
+              <p class="summary__small">Dokumenty otrzymasz mailowo, maksymalnie w&nbsp;ciągu 2&nbsp;dni roboczych od zaksięgowania płatności.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="cta-band">
+      <div class="wrap cta-band__in">
+        <p class="cta-band__big">Porozmawiajmy o&nbsp;Twojej sprawie</p>
+        <div class="cta-band__act">
+          <a class="btn btn--light" href="index.html#kontakt">Umów konsultację</a>
+          <a class="cta-band__tel" href="tel:+48665646568">lub zadzwoń: <b>665 646 568</b></a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap footer__grid">
+      <div class="footer__about">
+        <a class="footer__brand" href="index.html">Patrycja Szałańska</a>
+        <p>Prawnik i mediator. Pomoc prawna oraz mediacje, stacjonarnie w&nbsp;Jaworznie i&nbsp;online.</p>
+      </div>
+      <nav class="footer__col" aria-label="Menu w stopce">
+        <h2 class="footer__h">Na stronie</h2>
+        <ul class="footer__links"><li><a href="index.html#poznaj-mnie">O mnie</a></li><li><a href="index.html#specjalizacje">Pomoc prawna</a></li><li><a href="index.html#mediacja">Mediacja</a></li><li><a href="index.html#cennik">Cennik</a></li><li><a href="sklep.html">Sklep</a></li><li><a href="blog-hodowcy.html">Blog</a></li><li><a href="index.html#faq">Pytania i odpowiedzi</a></li><li><a href="index.html#kontakt">Kontakt</a></li></ul>
+      </nav>
+      <div class="footer__col">
+        <h2 class="footer__h">Kontakt</h2>
+        <ul class="footer__contact">
+          <li><a href="tel:+48665646568">665 646 568</a></li>
+          <li><a href="mailto:kontakt@prawnikszalanska.pl">kontakt@prawnikszalanska.pl</a></li>
+          <li>Jaworzno i&nbsp;online</li>
+        </ul>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="footer__legal">
+        <span>© <span data-year>2026</span> Patrycja Szałańska</span>
+        <span>Prawnik | Mediator</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/produkty.js?v=marka-4" defer></script>
+  <script src="assets/js/sklep.js?v=marka-4" defer></script>
+  <script src="assets/js/main.js?v=marka-9" defer></script>
+</body>
+</html>

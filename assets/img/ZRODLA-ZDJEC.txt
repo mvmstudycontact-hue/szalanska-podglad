@@ -1,0 +1,11 @@
+Zdjęcia stockowe użyte na stronie (pobrane 23.12.2026)
+Wszystkie pochodzą z Unsplash i są objęte licencją Unsplash:
+bezpłatne użycie komercyjne, bez obowiązku podawania autora.
+https://unsplash.com/license
+
+stock-prawo.webp       Giammarco Boscaro   https://unsplash.com/photos/OPzWvgL-upY
+stock-mediacja.webp    Ambre Estève        https://unsplash.com/photos/6-iunIrJtbQ
+stock-sklep.webp       Berkay Gumustekin   https://unsplash.com/photos/ngqyo2AYYnE
+stock-wspolpraca.webp  Luca Bravo          https://unsplash.com/photos/9l_326FISzk
+stock-umowa.webp       Shutter Speed       https://unsplash.com/photos/rz_0EzMAmis
+stock-temida.webp      Sasun Bughdaryan    https://unsplash.com/photos/zbQ5UaREHx4   (pobrane 23.12.2026, licencja Unsplash sprawdzona na stronie zdjęcia)
