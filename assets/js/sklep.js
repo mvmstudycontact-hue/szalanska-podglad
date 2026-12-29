@@ -63,7 +63,7 @@
 
   function zl(gr) {
     var s = (gr / 100).toFixed(2).split('.');
-    return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + s[1] + ' zł';
+    return s[0].replace(/\B(?=(\d{3})+(?!\d))/g, ' ') + ',' + s[1] + ' PLN';
   }
   function plural(n, one, few, many) {
     if (n === 1) return one;

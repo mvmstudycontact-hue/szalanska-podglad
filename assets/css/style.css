@@ -1783,3 +1783,126 @@ body, .home { background: var(--white); color: var(--text); line-height: 1.65; }
 }
 /* kafelki oferty: odnośnik łamany na dwie linie nie zlewa się */
 .work__go { line-height: 1.45; }
+
+/* =====================================================================
+   POPRAWKI KLIENTKI Z 28.12.2026
+   Usunięte: małe etykiety z kropką nad nagłówkami, pieczęć i dopisek w nagłówku, pasek z przewijanym tekstem,
+   poświata za kursorem, wyszukiwarka pytań, zdjęcia we Współpracy i w Mediacji.
+   ===================================================================== */
+
+/* logo: nazwa, „Legal Consulting", „Prawnik | Mediator sądowy" (nagłówek i stopka) */
+.brand__firm { display: block; margin-top: 6px; font: 600 10.5px/1 var(--f-display); letter-spacing: .26em; text-transform: uppercase; }
+.hero .nav .brand__role, .brand__role { margin-top: 6px; letter-spacing: .16em; }
+.footer__brand { display: inline-flex; flex-direction: column; align-items: flex-start; }
+.footer__brand .brand__name { font: 600 30px/1 var(--f-serif); letter-spacing: .005em; white-space: nowrap; }
+.footer__brand .brand__firm { margin-top: 9px; }
+.footer__brand .brand__role { display: block !important; margin-top: 7px; }
+.footer__about p { max-width: 38ch; }
+@media (max-width: 620px) {
+  .nav .brand__role { display: block !important; font-size: 8.5px; letter-spacing: .1em; }
+  .nav .brand__firm { font-size: 9.5px; letter-spacing: .22em; }
+}
+
+/* nagłówek strony: opis w trzech wierszach, bez kursywy w tytule */
+.hero__lead span { display: block; }
+.hero__lead { max-width: 50ch; }
+
+/* teksty obok nagłówków sekcji: większe i czytelniejsze */
+.head__side { max-width: 46ch; font-size: clamp(17.5px, 1.4vw, 19.5px); line-height: 1.55; }
+
+/* pasek atutów: trzy wiersze w pierwszym okienku */
+.fact span + span { margin-top: 0; }
+
+/* oferta: cztery wejścia (4 w rzędzie, potem 2 x 2, na tablecie i telefonie jedno pod drugim) */
+@media (min-width: 901px) {
+  .works { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(14px, 1.4vw, 22px); }
+  .work__body { padding: clamp(20px, 1.7vw, 28px); }
+  .work__name { font-size: clamp(25px, 1.95vw, 31px); }
+  .work__desc { font-size: 15px; }
+}
+@media (min-width: 901px) and (max-width: 1180px) {
+  .works { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+#pozostale-sprawy { scroll-margin-top: 26px; }
+
+/* główna specjalizacja: opisy w rozwijanych segmentach */
+.practice-body { padding: 0 20px 24px 0; max-width: 66ch; }
+.practice-body p { color: #e2e2e2; font-size: 16px; line-height: 1.65; }
+.practice-body p + p { margin-top: 12px; }
+.practice-body .practice-note { color: #b5b1b2; font-size: 13px; line-height: 1.5; }
+.practice-note sup { font-size: .7em; line-height: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .practice-detail[open] .practice-body { animation: list-in .26s ease-out; }
+}
+
+/* współpraca bez zdjęcia: tekst na całą szerokość, dalsze akapity w dwóch kolumnach */
+.coop--solo { grid-template-columns: minmax(0, 1fr); }
+.coop--solo .coop__text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px clamp(28px, 4.5vw, 72px); align-items: start; }
+.coop--solo .coop__text .lead, .coop--solo .coop__cta { grid-column: 1 / -1; max-width: none; }
+@media (max-width: 820px) {
+  .coop--solo .coop__text { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* cennik: dopisek o cenach brutto */
+.prices__foot .prices__vat { flex: 0 0 100%; color: var(--soft); font-size: 15px; line-height: 1.55; }
+
+/* mediacja bez zdjęcia: tekst od lewej krawędzi */
+.med--solo { grid-template-columns: minmax(0, 1fr); }
+.med--solo .med__text { max-width: 900px; }
+
+/* formularz: pole-pułapka na roboty (niewidoczne dla ludzi) */
+.form { position: relative; }
+.form__trap { position: absolute; left: -9999px; top: 0; width: 1px; height: 1px; overflow: hidden; }
+
+/* okienko z potwierdzeniem wysłania zapytania */
+.okno { position: fixed; z-index: 3000; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(12, 12, 12, .64); opacity: 0; transition: opacity .3s; }
+.okno.is-on { opacity: 1; }
+.okno__box { position: relative; overflow: hidden; width: min(100%, 540px); max-height: 100%; overflow-y: auto; padding: clamp(28px, 4vw, 46px); border-top: 4px solid var(--burgundy); background: #fff; color: var(--text); box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .65); transform: translateY(16px); transition: transform .4s cubic-bezier(.2, .7, .2, 1); }
+.okno.is-on .okno__box { transform: none; }
+.okno__ok { display: grid; place-items: center; width: 54px; height: 54px; margin-bottom: 22px; border-radius: 50%; background: var(--burgundy); color: #fff; }
+.okno__ok svg { width: 30px; height: 30px; }
+.okno__h { margin-bottom: 14px; padding-right: 30px; font: 600 clamp(28px, 3.2vw, 38px)/1.08 var(--f-serif); letter-spacing: -.01em; }
+.okno__box p { color: var(--soft); font-size: 16px; line-height: 1.6; }
+.okno__box p + p { margin-top: 10px; }
+.okno__box p.okno__demo { margin-top: 16px; padding: 10px 14px; background: var(--gray); color: var(--text); font-size: 14px; }
+.okno__btn { margin-top: 26px; }
+.okno__x { position: absolute; right: 8px; top: 8px; width: 46px; height: 46px; border: 0; background: none; color: inherit; cursor: pointer; }
+.okno__x::before, .okno__x::after { content: ""; position: absolute; left: 13px; right: 13px; top: 50%; height: 1.5px; background: currentColor; }
+.okno__x::before { transform: rotate(45deg); }
+.okno__x::after { transform: rotate(-45deg); }
+.okno__czas { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--burgundy); transform-origin: 0 50%; }
+.okno.is-on .okno__czas { animation: okno-czas 16s linear forwards; }
+@keyframes okno-czas { to { transform: scaleX(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .okno, .okno__box { transition: none; }
+  .okno__czas { display: none; }
+}
+
+/* menu na telefonie: trzy kreski zamiast dwóch, bieżąca strona bez kursywy */
+.menu-btn__i { height: 15px; background: linear-gradient(currentColor, currentColor) 0 50% / 100% 1.5px no-repeat; }
+.menu__links a[aria-current="page"] { font-style: normal; }
+
+/* sklep: trzy pakiety, najdroższy na bordowo */
+.packs.packs--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 1.6vw, 24px); }
+@media (max-width: 900px) {
+  .packs.packs--3 { grid-template-columns: minmax(0, 1fr); }
+}
+.pack.pack--full { background: var(--burgundy); }
+.pack--full .pack__list { border-color: rgba(255, 255, 255, .24); }
+.pack--full .pack__alone, .pack--full .pack__vat { color: #e3d3d6; }
+.pack__vat { margin-top: 8px; color: var(--soft); font-size: 12.5px; line-height: 1.45; }
+.pack__alone { margin-top: 6px; }
+.pack__sub { display: grid; gap: 7px; margin-top: 9px; padding: 0; list-style: none; }
+.pack__list .pack__sub li { padding-left: 16px; font-size: 14px; }
+.pack__list .pack__sub li::before { left: 2px; top: .62em; width: 5px; height: 5px; border: 0; border-radius: 50%; background: currentColor; opacity: .6; transform: none; }
+
+/* sklep: odnośnik do formularza i adres e-mail w ramce „Nie wiesz, które umowy wybrać?" */
+.empty p a { color: var(--burgundy); font-weight: 600; text-underline-offset: 3px; }
+.btn.btn--mail { text-transform: none; letter-spacing: .01em; font-size: 14.5px; }
+.footer__about p span { display: block; }
+.footer__about p { max-width: none; }
+.coop--solo .coop__text p { max-width: none; }
+@media (max-width: 1000px) {
+  /* kolumna nie może być szersza niż ekran, gdy cena w PLN jest długa (koszyk na 320 px) */
+  .checkout, .thanks { grid-template-columns: minmax(0, 1fr); }
+}

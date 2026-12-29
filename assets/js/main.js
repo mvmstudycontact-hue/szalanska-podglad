@@ -204,40 +204,18 @@
       window.addEventListener('resize', function () { clearTimeout(timer); timer = setTimeout(build, 200); });
     });
 
-    // bordowa poświata w ciemnych sekcjach; na komputerze płynie za kursorem
+    // bordowa poświata w ciemnych sekcjach: stoi w miejscu.
+    // Poświata płynąca za kursorem (także ta na kartach) została usunięta 28.12.2026 na prośbę Klientki:
+    // odwiedzający brali ją za usterkę ekranu.
     if (!reduceMotion) $$('.hero, .section--dark').forEach(function (sec) {
-      var a = document.createElement('span'), blob = document.createElement('i');
+      var a = document.createElement('span');
       a.className = 'aura';
       a.setAttribute('aria-hidden', 'true');
-      a.appendChild(blob);
+      a.appendChild(document.createElement('i'));
       sec.appendChild(a);
-      if (!fine) return;
-      var czeka = false, px = 0, py = 0;
-      sec.addEventListener('mousemove', function (e) {
-        px = e.clientX; py = e.clientY;
-        if (czeka) return;
-        czeka = true;
-        requestAnimationFrame(function () {
-          czeka = false;
-          var r = a.getBoundingClientRect(), s = getComputedStyle(blob);
-          blob.style.translate = Math.round(px - r.left - parseFloat(s.left)) + 'px ' + Math.round(py - r.top - parseFloat(s.top)) + 'px';
-        });
-      });
-      sec.addEventListener('mouseleave', function () { blob.style.translate = ''; });
     });
 
     if (fine) {
-      // światło podążające za kursorem na kartach
-      $$('.work, .pcard, .lead-post, .spec-main, .sidecard, .service, .pack').forEach(function (el) {
-        var c = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || [255, 255, 255]).map(Number);
-        el.classList.add('spot');
-        if (0.299 * c[0] + 0.587 * c[1] + 0.114 * c[2] < 110 && (c.length < 4 || c[3] > 0.5)) el.classList.add('spot--dark');
-        el.addEventListener('pointermove', function (e) {
-          var r = el.getBoundingClientRect();
-          el.style.setProperty('--mx', Math.round(e.clientX - r.left) + 'px');
-          el.style.setProperty('--my', Math.round(e.clientY - r.top) + 'px');
-        });
-      });
       // przyciski lekko podążają za kursorem
       if (!reduceMotion) $$('.btn').forEach(function (b) {
         b.addEventListener('mousemove', function (e) {
@@ -431,24 +409,7 @@
       });
     });
 
-    var search = $('.faq-search', list);
-    var query = $('#faq-query', search);
-    var result = $('.faq-search__status', search);
-    function normalize(text) {
-      return text.toLocaleLowerCase('pl').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ł/g, 'l').replace(/\s+/g, ' ').trim();
-    }
-    var entries = items.map(function (item) { return normalize(item.textContent); });
-    search.hidden = false;
-    query.addEventListener('input', function () {
-      var phrase = normalize(query.value);
-      var count = 0;
-      items.forEach(function (item, index) {
-        item.hidden = !entries[index].includes(phrase);
-        if (!item.hidden) count++;
-      });
-      result.textContent = !phrase ? '' : count ? 'Liczba wyników: ' + count : 'Brak wyników. Spróbuj innego słowa.';
-      light();
-    });
+    // wyszukiwarka w pytaniach została usunięta 28.12.2026 na prośbę Klientki
 
     var ticking = false;
     function light() {
@@ -554,27 +515,83 @@
       var f = form.elements;
       var topic = (form.querySelector('input[name="topic"]:checked') || {}).value || '';
       var products = picked();
-      var payload = { name: f.name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(), topic: topic, products: products, message: f.message.value.trim() };
+      var payload = { name: f.name.value.trim(), phone: f.phone.value.trim(), email: f.email.value.trim(), topic: topic, products: products, message: f.message.value.trim(), consent: !!f.consent.checked };
       var endpoint = form.getAttribute('data-endpoint');
+      // zapytania o mediację trafiają na osobną skrzynkę
+      var adres = (topic === 'Mediacja' && form.getAttribute('data-mailto-mediacja')) || form.getAttribute('data-mailto');
 
       if (endpoint) {
-        // docelowa wysyłka przez usługę/skrypt formularza
+        // wysyłka przez skrypt na serwerze (api/kontakt.php)
+        var btn = form.querySelector('[type="submit"]');
+        payload.website = f.website ? f.website.value : '';       // pole-pułapka na roboty, człowiek go nie widzi
+        if (btn) btn.disabled = true;
+        status.textContent = 'Wysyłam zapytanie.';
         fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify(payload) })
-          .then(function (r) { if (!r.ok) throw new Error(); form.reset(); status.classList.add('is-ok'); status.textContent = 'Dziękuję! Wiadomość została wysłana. Odezwę się najszybciej, jak to możliwe.'; })
-          .catch(function () { status.classList.add('is-err'); status.textContent = 'Nie udało się wysłać wiadomości. Spróbuj ponownie lub napisz bezpośrednio na adres e-mail.'; });
+          .then(function (r) {
+            return r.json().catch(function () { return null; }).then(function (d) {
+              if (!r.ok || !d || !d.ok) throw new Error((d && d.blad) || '');
+            });
+          })
+          .then(function () { form.reset(); status.textContent = ''; okno(false); })
+          .catch(function (err) {
+            status.classList.add('is-err');
+            status.textContent = err.message || ('Nie udało się wysłać zapytania. Spróbuj ponownie albo napisz bezpośrednio na adres ' + adres + ' lub zadzwoń: 665 646 568.');
+          })
+          .then(function () { if (btn) btn.disabled = false; });
         return;
       }
 
-      // wersja robocza: otwiera program pocztowy z gotową wiadomością
+      // wersja pokazowa (podgląd bez serwera): samo okienko, nic nie jest wysyłane
+      if (form.hasAttribute('data-pokaz')) { form.reset(); okno(true); return; }
+
+      // bez skryptu na serwerze: otwiera program pocztowy z gotową wiadomością
       var subject = (form.getAttribute('data-subject') || 'Zapytanie ze strony') + (topic ? ': ' + topic.toLowerCase() : '');
       var body = (products.length ? 'Interesują mnie:\n' + products.map(function (x) { return '- ' + x; }).join('\n') + '\n\n' : '')
         + (payload.message ? payload.message + '\n\n' : '')
         + payload.name + '\ntel. ' + payload.phone + '\n' + payload.email + (topic ? '\nRodzaj sprawy: ' + topic : '');
-      window.location.href = 'mailto:' + form.getAttribute('data-mailto') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      window.location.href = 'mailto:' + adres + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
       status.classList.add('is-ok');
       status.textContent = 'Otwieram Twój program pocztowy z gotową wiadomością. Wystarczy kliknąć „Wyślij”.';
     });
   });
+
+  /* ---------- okienko z potwierdzeniem wysłania zapytania (samo znika po kilkunastu sekundach) ---------- */
+  function okno(pokaz) {
+    var stare = $('.okno');
+    if (stare) stare.parentNode.removeChild(stare);
+    var wroc = document.activeElement, timer = null;
+    var o = document.createElement('div');
+    o.className = 'okno';
+    o.setAttribute('role', 'dialog');
+    o.setAttribute('aria-modal', 'true');
+    o.setAttribute('aria-labelledby', 'okno-h');
+    o.innerHTML = '<div class="okno__box">'
+      + '<button class="okno__x" type="button" aria-label="Zamknij okno"></button>'
+      + '<span class="okno__ok" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 16.5l5.5 5.5L24.5 10.5"/></svg></span>'
+      + '<h2 class="okno__h" id="okno-h">Zapytanie zostało wysłane</h2>'
+      + '<p>Twoje zapytanie z formularza kontaktowego zostało do mnie pomyślnie przesłane. Odpowiedź ode mnie powinna nadejść w ciągu najbliższych 3 dni roboczych.</p>'
+      + '<p>Jeżeli w tym czasie nie otrzymasz ode mnie odpowiedzi, uprzejmie proszę o przesłanie przypomnienia w wiadomości mailowej lub SMS.</p>'
+      + (pokaz ? '<p class="okno__demo">Wersja pokazowa strony: ta wiadomość nie została wysłana.</p>' : '')
+      + '<button class="btn okno__btn" type="button">Zamknij</button>'
+      + '<span class="okno__czas" aria-hidden="true"></span></div>';
+    function zamknij() {
+      clearTimeout(timer);
+      document.removeEventListener('keydown', klawisz);
+      o.classList.remove('is-on');
+      setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, reduceMotion ? 0 : 320);
+      if (wroc && wroc.focus) wroc.focus();
+    }
+    function klawisz(e) { if (e.key === 'Escape') zamknij(); }
+    o.addEventListener('click', function (e) {
+      if (e.target === o || (e.target.closest && e.target.closest('.okno__x, .okno__btn'))) zamknij();
+    });
+    document.addEventListener('keydown', klawisz);
+    document.body.appendChild(o);
+    void o.offsetWidth;                                  // stan początkowy zapamiętany, rusza przejście z CSS
+    o.classList.add('is-on');
+    $('.okno__btn', o).focus();
+    timer = setTimeout(zamknij, 16000);
+  }
 
   /* ---------- koszyk: odnośnik z licznikiem w menu ---------- */
   (function () {
