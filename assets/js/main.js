@@ -50,7 +50,7 @@
 
     // elementy, które nie mają znacznika w HTML: [selektor, efekt, wymuś efekt]
     var AUTO = [
-      ['.about__media', 'curtain', true], ['.coop__media', 'curtain', true], ['.price-cover', 'curtain', true],
+      ['.about__media', 'curtain', true], ['.price-cover', 'curtain', true],   // zdjęcie we Współpracy pojawia się bez animacji
       ['.fact', ''], ['.qa', ''], ['.steps', ''], ['.tile', ''],
       ['.how__step', ''], ['.why__head', 'left'], ['.why__text', 'right'], ['.service', ''], ['.docs__note', ''],
       ['.blogbar', ''], ['.lead-post', ''], ['.pcard', ''], ['.sidecard', ''], ['main .empty', ''], ['.thanks', '']

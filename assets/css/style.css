@@ -1757,3 +1757,29 @@ body, .home { background: var(--white); color: var(--text); line-height: 1.65; }
   .menu__links li:nth-child(7) { --i: 7; }
   .menu__foot { --i: 8; }
 }
+
+/* ---------- poprawki po przeglądzie responsywności (23.12.2026) ---------- */
+/* sklep: karta pojedynczej umowy na tablecie i telefonie w jednej kolumnie (cena i przycisk pod opisem) */
+@media (max-width: 820px) {
+  .doc { grid-template-columns: minmax(0, 1fr); }
+}
+/* stopka: adres e-mail nie wychodzi poza siatkę na wąskim ekranie laptopa */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .footer__grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) max-content; gap: 40px clamp(24px, 4vw, 56px); }
+}
+/* najwęższe telefony (320-350 px): pasek po przewinięciu i przycisk w karcie specjalizacji mieszczą się w ekranie */
+@media (max-width: 350px) {
+  .floatnav { padding-left: 14px; padding-right: 14px; gap: 4px; }
+  .floatnav__brand { font-size: 15.5px; }
+  .floatnav ul { gap: 4px; }
+  .floatnav li a.is-cta { padding: 10px 8px; font-size: 10.5px; letter-spacing: .06em; }
+  .spec-main .btn { width: 100%; padding-left: 12px; padding-right: 12px; }
+}
+/* menu na niskich ekranach (np. 320 x 568): wszystko mieści się bez przewijania */
+@media (max-height: 640px) {
+  .menu__links { margin-top: 12px; }
+  .menu__links a { padding: 10px 0; font-size: 28px; }
+  .menu__foot { padding-top: 16px; gap: 12px; }
+}
+/* kafelki oferty: odnośnik łamany na dwie linie nie zlewa się */
+.work__go { line-height: 1.45; }
